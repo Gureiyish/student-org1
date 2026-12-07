@@ -1,0 +1,693 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+
+    /* ── Smart Organization Brand Tokens ─────────────────────────────────────
+       Derived from the uploaded logo:
+         · Deep navy badge shell  → --brand-navy
+         · Electric cyan globe    → --brand-cyan
+         · Gold star accents      → --brand-gold
+         · Cyan halo glow         → --brand-glow
+    ──────────────────────────────────────────────────────────────────────── */
+    --color-brand-navy: var(--brand-navy);
+    --color-brand-cyan: var(--brand-cyan);
+    --color-brand-gold: var(--brand-gold);
+    --color-brand-glow: var(--brand-glow);
+
+    /* Status semantic aliases */
+    --color-status-pending:  var(--status-pending);
+    --color-status-review:   var(--status-review);
+    --color-status-approved: var(--status-approved);
+    --color-status-rejected: var(--status-rejected);
+    --color-status-revision: var(--status-revision);
+}
+
+/* ── Light mode ────────────────────────────────────────────────────────────── */
+:root {
+    color-scheme: light;
+    /* Brand primitives (logo-extracted OKLCH) */
+    --brand-navy: oklch(0.14 0.045 252);       /* deep badge shell  */
+    --brand-cyan: oklch(0.78 0.17 200);         /* globe spiral cyan */
+    --brand-gold: oklch(0.82 0.18 84);          /* star accent gold  */
+    --brand-glow: oklch(0.70 0.18 200 / 0.30); /* cyan halo         */
+
+    /* Status semantic tokens */
+    --status-pending:  oklch(0.78 0.17 84);  /* gold   */
+    --status-review:   oklch(0.58 0.22 260); /* indigo */
+    --status-approved: oklch(0.68 0.17 160); /* green  */
+    --status-rejected: oklch(0.57 0.22 27);  /* red    */
+    --status-revision: oklch(0.72 0.19 50);  /* orange */
+
+    /* Core semantic tokens — logo-brand-aligned */
+    --background:   oklch(0.98 0.004 250);
+    --foreground:   oklch(0.16 0.035 252);
+
+    --card:               oklch(1 0 0);
+    --card-foreground:    oklch(0.16 0.035 252);
+
+    --popover:            oklch(1 0 0);
+    --popover-foreground: oklch(0.16 0.035 252);
+
+    /* Primary = logo's indigo ring (between navy and cyan) */
+    --primary:            oklch(0.50 0.24 262);
+    --primary-foreground: oklch(0.98 0 0);
+
+    --secondary:            oklch(0.94 0.018 252);
+    --secondary-foreground: oklch(0.22 0.04 252);
+
+    --muted:            oklch(0.96 0.010 250);
+    --muted-foreground: oklch(0.50 0.025 250);
+
+    --accent:            oklch(0.93 0.030 262);
+    --accent-foreground: oklch(0.32 0.20 262);
+
+    --destructive:            oklch(0.577 0.245 27.325);
+    --destructive-foreground: oklch(1 0 0);
+
+    --border: oklch(0.90 0.012 250);
+    --input:  oklch(0.90 0.012 250);
+    --ring:   oklch(0.50 0.24 262);
+
+    /* Charts — logo-palette-aligned */
+    --chart-1: oklch(0.50 0.24 262); /* indigo primary  */
+    --chart-2: oklch(0.78 0.17 200); /* brand cyan      */
+    --chart-3: oklch(0.82 0.18 84);  /* brand gold      */
+    --chart-4: oklch(0.68 0.17 160); /* approved green  */
+    --chart-5: oklch(0.72 0.19 50);  /* revision orange */
+
+    --radius: 0.625rem;
+
+    /* Sidebar — dark slate-navy matching the hero card */
+    --sidebar:                    oklch(0.138 0.042 252);
+    --sidebar-foreground:         oklch(0.92 0.015 250);
+    --sidebar-primary:            oklch(0.78 0.17 200);
+    --sidebar-primary-foreground: oklch(0.12 0.05 252);
+    --sidebar-accent:             oklch(0.20 0.035 252);
+    --sidebar-accent-foreground:  oklch(0.98 0.01 200);
+    --sidebar-border:             oklch(0.22 0.025 252 / 0.65);
+    --sidebar-ring:               oklch(0.78 0.17 200);
+}
+
+/* ── Dark mode ─────────────────────────────────────────────────────────────── */
+.dark {
+    color-scheme: dark;
+    /* Brand primitives remain vivid in dark mode */
+    --brand-navy: oklch(0.12 0.05 252);
+    --brand-cyan: oklch(0.80 0.17 200);
+    --brand-gold: oklch(0.84 0.18 84);
+    --brand-glow: oklch(0.72 0.20 200 / 0.35);
+
+    --status-pending:  oklch(0.82 0.18 84);
+    --status-review:   oklch(0.68 0.22 260);
+    --status-approved: oklch(0.72 0.17 160);
+    --status-rejected: oklch(0.62 0.22 27);
+    --status-revision: oklch(0.75 0.19 50);
+
+    --background:   oklch(0.13 0.025 252);
+    --foreground:   oklch(0.97 0.005 250);
+
+    --card:               oklch(0.17 0.028 252);
+    --card-foreground:    oklch(0.97 0.005 250);
+
+    --popover:            oklch(0.17 0.028 252);
+    --popover-foreground: oklch(0.97 0.005 250);
+
+    --primary:            oklch(0.64 0.22 262);
+    --primary-foreground: oklch(0.97 0 0);
+
+    --secondary:            oklch(0.23 0.032 252);
+    --secondary-foreground: oklch(0.97 0.005 250);
+
+    --muted:            oklch(0.21 0.025 252);
+    --muted-foreground: oklch(0.84 0.014 250);
+
+    --accent:            oklch(0.24 0.042 262);
+    --accent-foreground: oklch(0.97 0.005 250);
+
+    --destructive:            oklch(0.50 0.22 27);
+    --destructive-foreground: oklch(0.97 0 0);
+
+    --border: oklch(0.27 0.022 252);
+    --input:  oklch(0.27 0.022 252);
+    --ring:   oklch(0.64 0.22 262);
+
+    --chart-1: oklch(0.64 0.22 262);
+    --chart-2: oklch(0.80 0.17 200);
+    --chart-3: oklch(0.84 0.18 84);
+    --chart-4: oklch(0.72 0.17 160);
+    --chart-5: oklch(0.75 0.19 50);
+
+    /* Sidebar — dark slate-navy matching the hero card */
+    --sidebar:                    oklch(0.138 0.042 252);
+    --sidebar-foreground:         oklch(0.92 0.015 250);
+    --sidebar-primary:            oklch(0.78 0.17 200);
+    --sidebar-primary-foreground: oklch(0.12 0.05 252);
+    --sidebar-accent:             oklch(0.20 0.035 252);
+    --sidebar-accent-foreground:  oklch(0.98 0.01 200);
+    --sidebar-border:             oklch(0.22 0.025 252 / 0.65);
+    --sidebar-ring:               oklch(0.78 0.17 200);
+}
+
+/* ── Brand keyframe animations ─────────────────────────────────────────────── */
+@keyframes globe-pulse {
+    0%, 100% { box-shadow: 0 0 40px 8px var(--brand-glow); }
+    50%       { box-shadow: 0 0 80px 20px var(--brand-glow); }
+}
+
+@keyframes globe-orbit {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+@keyframes brand-fade-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes star-twinkle {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.4; }
+}
+
+/* ── Base layer ─────────────────────────────────────────────────────────────── */
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+
+    /* Smooth dark/light mode transition */
+    *,
+    *::before,
+    *::after {
+        transition-property: background-color, border-color, color, fill, stroke;
+        transition-duration: 300ms;
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Fast transitions for interactive elements */
+    button,
+    a,
+    input,
+    select,
+    textarea,
+    [role='button'] {
+        transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+        transition-duration: 150ms;
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+}
+
+/* ── Brand utility classes ──────────────────────────────────────────────────── */
+@layer utilities {
+    /* Welcome-page: deep navy overlay matching logo badge shell */
+    .brand-hero-overlay {
+        background: linear-gradient(
+            135deg,
+            oklch(0.12 0.05 252 / 0.92) 0%,
+            oklch(0.14 0.04 252 / 0.85) 50%,
+            oklch(0.12 0.06 262 / 0.90) 100%
+        );
+    }
+
+    /* Auth split-panel deep-navy gradient */
+    .brand-navy-panel {
+        background: linear-gradient(
+            160deg,
+            oklch(0.12 0.05 252) 0%,
+            oklch(0.15 0.06 262) 60%,
+            oklch(0.14 0.04 248) 100%
+        );
+    }
+
+    /* Glow ring for logo containers */
+    .brand-glow-ring {
+        animation: globe-pulse 3s ease-in-out infinite;
+    }
+
+    /* Section fade-in entrance */
+    .brand-fade-in {
+        animation: brand-fade-in 0.6s ease-out both;
+    }
+
+    /* Star decorative twinkle */
+    .brand-star-twinkle {
+        animation: star-twinkle 2s ease-in-out infinite;
+    }
+}
+
+/* ── Shining Glass Visual Effect for Buttons & Navigation ────────────────── */
+[data-slot="button"],
+[data-sidebar="menu-button"],
+.shining-glass-btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+    transition-duration: 260ms;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Glass surface subtle inner border reflection on solid / primary buttons */
+[data-slot="button"]:not([data-variant="link"]):not([data-variant="ghost"]),
+.shining-glass-btn {
+    box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.28),
+                0 1px 3px 0 rgba(0, 0, 0, 0.08);
+}
+
+.dark [data-slot="button"]:not([data-variant="link"]):not([data-variant="ghost"]),
+.dark .shining-glass-btn {
+    box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.16),
+                0 2px 6px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* Diagonal glass light beam shine sweep */
+[data-slot="button"]:not([data-variant="link"])::after,
+[data-sidebar="menu-button"]:not([aria-disabled="true"])::after,
+.shining-glass-btn::after {
+    content: '';
+    position: absolute;
+    top: -60%;
+    bottom: -60%;
+    left: -130%;
+    width: 60%;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.06) 20%,
+        rgba(255, 255, 255, 0.38) 50%,
+        rgba(255, 255, 255, 0.06) 80%,
+        transparent 100%
+    );
+    transform: rotate(25deg);
+    transition: left 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+    pointer-events: none;
+    z-index: 10;
+}
+
+.dark [data-slot="button"]:not([data-variant="link"])::after,
+.dark [data-sidebar="menu-button"]:not([aria-disabled="true"])::after,
+.dark .shining-glass-btn::after {
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.03) 20%,
+        rgba(255, 255, 255, 0.24) 50%,
+        rgba(255, 255, 255, 0.03) 80%,
+        transparent 100%
+    );
+}
+
+/* Hover: light sweeps across the button smoothly */
+[data-slot="button"]:not(:disabled):not([data-variant="link"]):hover::after,
+[data-sidebar="menu-button"]:not(:disabled):not([aria-disabled="true"]):hover::after,
+.shining-glass-btn:not(:disabled):hover::after {
+    left: 170%;
+}
+
+/* Tactile button hover elevation & micro-spring on click */
+[data-slot="button"]:not(:disabled):not([data-variant="link"]):not([data-variant="ghost"]):hover,
+.shining-glass-btn:not(:disabled):hover {
+    transform: translateY(-1px);
+    box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.35),
+                0 6px 18px -4px rgba(0, 0, 0, 0.15);
+}
+
+.dark [data-slot="button"]:not(:disabled):not([data-variant="link"]):not([data-variant="ghost"]):hover,
+.dark .shining-glass-btn:not(:disabled):hover {
+    transform: translateY(-1px);
+    box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.22),
+                0 8px 22px -4px rgba(0, 0, 0, 0.45);
+}
+
+[data-slot="button"]:not(:disabled):active,
+.shining-glass-btn:not(:disabled):active {
+    transform: scale(0.98);
+}
+
+/* Sidebar navigation item glassmorphism */
+[data-sidebar="menu-button"] {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.5rem;
+}
+
+[data-sidebar="menu-button"]:not(:disabled):hover {
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+                0 2px 8px -2px rgba(0, 0, 0, 0.08);
+}
+
+[data-sidebar="menu-button"][data-active="true"] {
+    position: relative;
+    backdrop-filter: blur(8px);
+    box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.25),
+                0 3px 12px -2px rgba(99, 102, 241, 0.22);
+}
+
+/* ── Smooth Sidebar Collapse & Transition Tokens ────────────────────────── */
+[data-slot="sidebar-wrapper"] {
+    --sidebar-bezier: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --sidebar-duration: 500ms;
+}
+
+/* Sidebar dark slate background & glass border matching hero card */
+[data-sidebar="sidebar"] {
+    background: linear-gradient(
+        180deg,
+        oklch(0.145 0.045 252) 0%,
+        oklch(0.135 0.040 252) 50%,
+        oklch(0.120 0.046 258) 100%
+    );
+    border-right: 1px solid oklch(0.24 0.025 252 / 0.7);
+}
+
+/* ── Sidebar unified cyan button styling (matching Overview/Dashboard) ── */
+.sidebar-nav-btn {
+    --cyan-rgb: 6, 182, 212;
+    transition: background-color 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                border-color 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                color 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                box-shadow 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.sidebar-nav-btn:hover,
+.sidebar-nav-btn:active {
+    background-color: rgba(6, 182, 212, 0.14) !important;
+    color: rgba(6, 182, 212, 0.95) !important;
+    border-color: rgba(6, 182, 212, 0.35) !important;
+    box-shadow: 0 0 16px -2px rgba(6, 182, 212, 0.25) !important;
+}
+
+.sidebar-nav-btn:hover .lucide,
+.sidebar-nav-btn:active .lucide {
+    color: rgb(6, 182, 212) !important;
+    filter: drop-shadow(0 0 6px rgba(6, 182, 212, 0.75)) !important;
+}
+
+.sidebar-nav-btn.is-active {
+    background-color: rgba(6, 182, 212, 0.16) !important;
+    color: rgba(6, 182, 212, 0.98) !important;
+    border-color: rgba(6, 182, 212, 0.45) !important;
+    box-shadow: 0 0 20px -3px rgba(6, 182, 212, 0.30) !important;
+    font-weight: 600;
+}
+
+.sidebar-nav-btn.is-active .lucide {
+    color: rgb(6, 182, 212) !important;
+    filter: drop-shadow(0 0 7px rgba(6, 182, 212, 0.85)) !important;
+}
+
+/* Hide native Edge / Chromium / Chrome password reveal & clear icon to prevent duplicate eye buttons */
+input::-ms-reveal,
+input::-ms-clear,
+input::-webkit-credentials-auto-fill-button,
+input::-webkit-contacts-auto-fill-button {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    visibility: hidden !important;
+}
+
+/* Form inputs and buttons text contrast across light and dark modes */
+input, select, textarea {
+    color: inherit;
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+    color: var(--color-foreground, oklch(0.97 0.005 250));
+}
+
+/* ============================================================
+   PAGE LOADER — SMART ORG branded centered card
+   Palette: navy #0d1117 | cyan #06b6d4 | periwinkle #818cf8
+   ============================================================ */
+
+/* Semi-transparent backdrop — does NOT cover fully */
+.page-loader-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(6, 14, 28, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* The centered card */
+.page-loader-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    width: 300px;
+    padding: 40px 32px 36px;
+    border-radius: 24px;
+    background: radial-gradient(ellipse at 50% 20%, #0f2a3f 0%, #0a1628 60%, #060e1c 100%);
+    border: 1px solid rgba(6, 182, 212, 0.18);
+    box-shadow:
+        0 0 0 1px rgba(6, 182, 212, 0.06),
+        0 24px 80px rgba(6, 14, 28, 0.8),
+        0 0 60px rgba(6, 182, 212, 0.08) inset;
+    overflow: hidden;
+    animation: loader-card-enter 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes loader-card-enter {
+    from {
+        opacity: 0;
+        transform: scale(0.92) translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Subtle dot-grid inside card */
+.page-loader-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle, rgba(6,182,212,0.07) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+    border-radius: 24px;
+}
+
+/* --- Orbital rings container (inside card) --- */
+.page-loader-rings {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.15;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.page-loader-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px solid transparent;
+}
+
+.page-loader-ring.ring-1 {
+    width: 120px;
+    height: 120px;
+    border-color: rgba(6, 182, 212, 0.8);
+    animation: loader-orbit 3.5s linear infinite;
+    transform: rotateX(70deg) rotateZ(0deg);
+}
+
+.page-loader-ring.ring-2 {
+    width: 180px;
+    height: 180px;
+    border-color: rgba(129, 140, 248, 0.6);
+    animation: loader-orbit 5s linear infinite reverse;
+    transform: rotateX(70deg) rotateZ(60deg);
+}
+
+.page-loader-ring.ring-3 {
+    width: 240px;
+    height: 240px;
+    border-color: rgba(6, 182, 212, 0.35);
+    animation: loader-orbit 7s linear infinite;
+    transform: rotateX(70deg) rotateZ(120deg);
+}
+
+@keyframes loader-orbit {
+    from { transform: rotateX(70deg) rotateZ(0deg); }
+    to   { transform: rotateX(70deg) rotateZ(360deg); }
+}
+
+/* --- Logo --- */
+.page-loader-logo-wrap {
+    position: relative;
+    z-index: 1;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: loader-logo-pulse 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(6, 182, 212, 0.55));
+    margin-bottom: 16px;
+}
+
+.page-loader-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+@keyframes loader-logo-pulse {
+    0%, 100% { transform: scale(1);     filter: drop-shadow(0 0 20px rgba(6,182,212,0.55)); }
+    50%       { transform: scale(1.06); filter: drop-shadow(0 0 32px rgba(6,182,212,0.85)); }
+}
+
+/* --- Brand text --- */
+.page-loader-brand {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 24px;
+}
+
+.page-loader-title {
+    font-family: 'Instrument Sans', ui-sans-serif, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #ffffff;
+    text-shadow: 0 0 16px rgba(6,182,212,0.6);
+}
+
+.page-loader-subtitle {
+    font-family: 'Instrument Sans', ui-sans-serif, sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #06b6d4;
+}
+
+/* --- Loading dots --- */
+.page-loader-dots {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.page-loader-dot {
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #06b6d4;
+    animation: loader-dot-bounce 1.2s ease-in-out infinite;
+}
+
+.page-loader-dot.dot-1 { animation-delay: 0s;    background: #06b6d4; }
+.page-loader-dot.dot-2 { animation-delay: 0.2s;  background: #818cf8; }
+.page-loader-dot.dot-3 { animation-delay: 0.4s;  background: #06b6d4; }
+
+@keyframes loader-dot-bounce {
+    0%, 80%, 100% { transform: translateY(0);    opacity: 0.4; }
+    40%            { transform: translateY(-7px); opacity: 1;   }
+}
+
+/* ============================================================
+   SIDEBAR NAV — click-pending spinner
+   ============================================================ */
+
+.sidebar-nav-spinner {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid rgba(6, 182, 212, 0.25);
+    border-top-color: #06b6d4;
+    animation: sidebar-spin 0.7s linear infinite;
+    flex-shrink: 0;
+}
+
+@keyframes sidebar-spin {
+    to { transform: rotate(360deg); }
+}
+
